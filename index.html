@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Optimization Meta Tags -->
+  <title>Settipalli Venkata Surya | Premium Software Engineer Portfolio</title>
+  <meta name="description" content="Portfolio of Settipalli Venkata Surya, a high-performance Software Engineer at Quest Global specializing in Java Full Stack development, Spring Boot, and Automotive Systems (Android Automotive, AOSP, CAN communication).">
+  <meta name="keywords" content="Settipalli Venkata Surya, Software Engineer, Java Full Stack, Spring Boot, Android Automotive, AOSP, HAL Development, CAN Communication, Quest Global, People Tech Group, Portfolio">
+  <meta name="author" content="Settipalli Venkata Surya">
+  
+  <!-- Open Graph / Social Sharing Metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Settipalli Venkata Surya | Premium Software Engineer Portfolio">
+  <meta property="og:description" content="Discover the technical portfolio of Settipalli Venkata Surya, specializing in Java enterprise systems and Automotive Android Embedded software.">
+  <meta property="og:url" content="https://github.com/Surya200901">
+  <meta property="og:image" content="https://github.com/Surya200901/og-image.jpg">
+
+  <!-- Google Fonts Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Lucide Icons Vector Assets -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- =========================================
+       0. FULLSCREEN LOAD SCREEN & BG CANVAS
+       ========================================= -->
+  <div class="preloader" style="position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: #030712; z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+    <div class="loader-content flex flex-col items-center">
+      <!-- Glow spinner -->
+      <div class="loader-spinner mb-4" style="width: 60px; height: 60px; border-radius: 50%; border: 3px solid rgba(139, 92, 246, 0.1); border-top-color: #8b5cf6; animation: spin 1s linear infinite; box-shadow: 0 0 15px rgba(139, 92, 246, 0.25);"></div>
+      <div class="loader-percentage font-heading font-bold text-2xl text-gradient-purple" style="font-size: 2.2rem; font-family: 'Outfit', sans-serif;">0%</div>
+      <div class="loader-subtitle text-xs tracking-widest text-slate-500 font-mono mt-2" style="font-family: monospace; letter-spacing: 2px;">COMPILING ASSETS...</div>
+    </div>
+  </div>
+
+  <style>
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+
+  <!-- HTML5 Canvas Particle Background -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Floating Glow Orbs (Aurora effect) -->
+  <div class="bg-glow-orb orb-violet"></div>
+  <div class="bg-glow-orb orb-cyan"></div>
+
+  <!-- Custom Pointer Cursor -->
+  <div id="custom-cursor">
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+  </div>
+
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress-container">
+    <div class="scroll-progress-bar" id="page-progress"></div>
+  </div>
+
+  <!-- =========================================
+       1. FLOATING NAVIGATION BAR
+       ========================================= -->
+  <header class="navbar" id="site-header">
+    <a href="#" class="nav-brand font-bold">Surya.dev</a>
+    
+    <nav aria-label="Main Navigation">
+      <ul class="nav-links">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#timeline" class="nav-link">Journey</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#automotive" class="nav-link">Automotive</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+      </ul>
+    </nav>
+
+    <a href="#contact" class="nav-cta magnetic-btn"><span class="btn-text">Let's Talk</span></a>
+
+    <button class="mobile-nav-toggle hover-interact" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle Mobile Menu">
+      <i data-lucide="menu" class="w-6 h-6"></i>
+    </button>
+  </header>
+
+  <!-- Mobile Fullscreen Overlay Nav Menu -->
+  <div class="mobile-menu-overlay" id="mobile-nav">
+    <ul class="mobile-nav-links">
+      <li><a href="#about" class="mobile-nav-link">About Me</a></li>
+      <li><a href="#timeline" class="mobile-nav-link">Career Journey</a></li>
+      <li><a href="#skills" class="mobile-nav-link">Skill Matrix</a></li>
+      <li><a href="#automotive" class="mobile-nav-link">Automotive</a></li>
+      <li><a href="#projects" class="mobile-nav-link">Projects Grid</a></li>
+      <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+    </ul>
+  </div>
+
+  <main id="main-content">
+    <!-- =========================================
+         2. HERO SECTION
+         ========================================= -->
+    <section id="hero">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>Available for Strategic Opportunities</span>
+        </div>
+        <h1 class="hero-headline font-bold">
+          <span>Hello, I'm</span><br>
+          <span class="text-gradient">Settipalli Venkata Surya</span>
+        </h1>
+        <h2 class="hero-sub font-medium">
+          I build high-performance systems as a <span id="typed-text"></span>
+        </h2>
+        <p class="hero-desc text-slate-400 max-w-xl text-base mb-4 leading-relaxed" style="color: hsl(var(--text-muted)); font-size: 1.05rem;">
+          Software Engineer at Quest Global based in Hyderabad, India. Expert in crafting scalable enterprise solutions, spring-boot microservices, and custom automotive Android cluster environments.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary magnetic-btn hover-interact"><span class="btn-text">Let's Connect <i data-lucide="arrow-up-right" class="w-4 h-4 inline"></i></span></a>
+          <a href="#" id="resume-download-btn" class="btn btn-secondary magnetic-btn hover-interact"><span class="btn-text">Download Resume <i data-lucide="download" class="w-4 h-4 inline"></i></span></a>
+        </div>
+
+        <div class="hero-socials">
+          <a href="https://github.com/Surya200901" target="_blank" class="social-btn magnetic-btn hover-interact" aria-label="GitHub Page"><i data-lucide="github" class="w-5 h-5"></i></a>
+          <a href="#" class="social-btn magnetic-btn hover-interact" aria-label="LinkedIn Page"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+          <a href="mailto:settipallisurya1111@gmail.com" class="social-btn magnetic-btn hover-interact" aria-label="Email Me"><i data-lucide="mail" class="w-5 h-5"></i></a>
+        </div>
+      </div>
+
+      <div class="hero-image-container">
+        <!-- Floating Interactive technology icons surrounding portrait -->
+        <div class="floating-tech-tag tag-1"><i data-lucide="coffee" class="text-amber-500"></i> Java</div>
+        <div class="floating-tech-tag tag-2"><i data-lucide="cpu" class="text-cyan-400"></i> Android HAL</div>
+        <div class="floating-tech-tag tag-3"><i data-lucide="layers" class="text-indigo-400"></i> Spring</div>
+        <div class="floating-tech-tag tag-4"><i data-lucide="network" class="text-emerald-400"></i> CAN Bus</div>
+
+        <div class="hero-avatar-wrapper">
+          <img src="/src/assets/profile.png" alt="Settipalli Venkata Surya Avatar" class="hero-avatar" id="avatar-image">
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         3. ABOUT ME
+         ========================================= -->
+    <section id="about">
+      <div class="section-header">
+        <span class="section-label">Aesthetic & Code</span>
+        <h3 class="section-title">The Engineer Behind the Code</h3>
+        <p class="section-desc font-heading font-medium text-gradient-purple mt-2" style="font-size: 1.15rem; letter-spacing: 0.5px;">Java Full Stack Developer | Automotive Software Engineer | MCA Graduate</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-intro-card glass-card">
+          <p>
+            I am a <strong>Software Engineer at Quest Global</strong> with previous experience at <strong>People Tech Group</strong> as a Trainee and Junior Software Engineer.
+          </p>
+          <p>
+            I specialize in Java Full Stack Development, Enterprise Software Development, Automotive Software Engineering, Android Automotive, AOSP Customization, Android HAL Development, Embedded Linux, and CAN Communication.
+          </p>
+          <p>
+            I hold a Master of Computer Applications (MCA) degree and have a strong foundation in Java, Spring Boot, Databases, Android Systems, Embedded Systems, and Software Engineering principles. I am passionate about building scalable software solutions, solving complex engineering problems, and continuously learning emerging technologies.
+          </p>
+          <div class="about-objective-card rounded-lg">
+            <h4 class="objective-title">Career Objective</h4>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              To build impactful software solutions, contribute to innovative engineering projects, and grow into a highly skilled Software Architect and Technology Leader.
+            </p>
+          </div>
+        </div>
+
+        <!-- =========================================
+             4. CAREER JOURNEY TIMELINE
+             ========================================= -->
+        <div class="timeline-container" id="timeline">
+          <h4 class="font-heading font-bold text-xl mb-6 text-white" style="font-size: 1.35rem; font-family: 'Outfit'; margin-left: 6px;">Career Timeline</h4>
+          
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card glass-card spotlight-card">
+              <div class="timeline-header">
+                <div>
+                  <h5 class="timeline-role">Software Engineer</h5>
+                  <span class="timeline-company">Quest Global, Hyderabad</span>
+                </div>
+                <span class="timeline-date">May 2026 - Present</span>
+              </div>
+              <div class="timeline-body">
+                <ul class="list-disc pl-4 text-sm text-slate-400 space-y-1.5" style="list-style-type: disc;">
+                  <li>Enterprise software development and robust module architecture.</li>
+                  <li>Feature implementation, testing, and continuous maintenance.</li>
+                  <li>End-to-end application support, debugging, and issue resolution.</li>
+                  <li>Rigid code reviews, code refactoring, and quality improvements.</li>
+                  <li>Collaboration with cross-functional teams in agile development pipelines.</li>
+                  <li>Following strict software engineering standards and industry best practices.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card glass-card spotlight-card">
+              <div class="timeline-header">
+                <div>
+                  <h5 class="timeline-role">Junior Software Engineer</h5>
+                  <span class="timeline-company">People Tech Group, Hyderabad</span>
+                </div>
+                <span class="timeline-date">Nov 2025 - Apr 2026</span>
+              </div>
+              <div class="timeline-body">
+                <ul class="list-disc pl-4 text-sm text-slate-400 space-y-1.5" style="list-style-type: disc;">
+                  <li>Developed and maintained secure, high-performance software applications.</li>
+                  <li>Implemented responsive features and service enhancements.</li>
+                  <li>Resolved bug tickets, performance bottlenecks, and production issues.</li>
+                  <li>Participated in QA testing, integration runs, and deployment activities.</li>
+                  <li>Worked extensively with enterprise Java technologies and relational databases.</li>
+                  <li>Collaborated closely with development teams to align on deliverables.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card glass-card spotlight-card">
+              <div class="timeline-header">
+                <div>
+                  <h5 class="timeline-role">Trainee</h5>
+                  <span class="timeline-company">People Tech Group, Hyderabad</span>
+                </div>
+                <span class="timeline-date">Mar 2025 - Oct 2025</span>
+              </div>
+              <div class="timeline-body">
+                <ul class="list-disc pl-4 text-sm text-slate-400 space-y-1.5" style="list-style-type: disc;">
+                  <li>Learned and implemented the complete software development lifecycle (SDLC).</li>
+                  <li>Assisted engineering teams in modular web application development.</li>
+                  <li>Participated actively in troubleshooting, debugging, and unit-testing.</li>
+                  <li>Completed coding assignments, code drills, and architectural reviews.</li>
+                  <li>Gained practical hands-on experience in Java, J2EE, Servlets, and JSP.</li>
+                  <li>Attended rigorous technical training programs and system architecture courses.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         5. TECHNICAL SKILL MATRIX
+         ========================================= -->
+    <section id="skills">
+      <div class="section-header">
+        <span class="section-label">Competency Deck</span>
+        <h3 class="section-title">Technical Skill Matrix</h3>
+        <p class="section-desc">Extensive skill stack categorized by operational domain, system layers, and level of expertise.</p>
+      </div>
+
+      <div class="skills-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px;">
+        <!-- Programming languages card -->
+        <div class="skill-card glass-card spotlight-card">
+          <div class="skill-card-icon" style="color: #c084fc;"><i data-lucide="code-2" class="w-8 h-8"></i></div>
+          <h4 class="skill-card-title">Programming Languages</h4>
+          <div class="skill-items-list">
+            <div class="skill-bar-item">
+              <div class="skill-info">
+                <span class="skill-name">Java</span>
+                <span class="skill-percent">90%</span>
+              </div>
+              <div class="skill-track"><div class="skill-progress-bar" data-percent="90%"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-info">
+                <span class="skill-name">JavaScript</span>
+                <span class="skill-percent">80%</span>
+              </div>
+              <div class="skill-track"><div class="skill-progress-bar" data-percent="80%"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-info">
+                <span class="skill-name">C++</span>
+                <span class="skill-percent">75%</span>
+              </div>
+              <div class="skill-track"><div class="skill-progress-bar" data-percent="75%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Backend Stack card -->
+        <div class="skill-card glass-card spotlight-card">
+          <div class="skill-card-icon" style="color: #818cf8;"><i data-lucide="server" class="w-8 h-8"></i></div>
+          <h4 class="skill-card-title">Backend Stack</h4>
+          <div class="skill-items-list">
+            <div class="skill-bar-item">
+              <div class="skill-info">
+                <span class="skill-name">Spring & Spring Boot</span>
+                <span class="skill-percent">90%</span>
+              </div>
+              <div class="skill-track"><div class="skill-progress-bar" data-percent="90%"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-info">
+                <span class="skill-name">Servlets & JSP</span>
+                <span class="skill-percent">85%</span>
+              </div>
+              <div class="skill-track"><div class="skill-progress-bar" data-percent="85%"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-info">
+                <span class="skill-name">REST APIs</span>
+                <span class="skill-percent">90%</span>
+              </div>
+              <div class="skill-track"><div class="skill-progress-bar" data-percent="90%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Frontend Stack card -->
+        <div class="skill-card glass-card spotlight-card">
+          <div class="skill-card-icon" style="color: #38bdf8;"><i data-lucide="monitor" class="w-8 h-8"></i></div>
+          <h4 class="skill-card-title">Frontend Stack</h4>
+          <div class="skill-items-list">
+            <div class="skill-bar-item">
+              <div class="skill-info">
+                <span class="skill-name">Tailwind CSS & CSS3</span>
+                <span class="skill-percent">85%</span>
+              </div>
+              <div class="skill-track"><div class="skill-progress-bar" data-percent="85%"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-info">
+                <span class="skill-name">HTML5 & XML</span>
+                <span class="skill-percent">85%</span>
+              </div>
+              <div class="skill-track"><div class="skill-progress-bar" data-percent="85%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Database Engine card -->
+        <div class="skill-card glass-card spotlight-card">
+          <div class="skill-card-icon" style="color: #fb7185;"><i data-lucide="database" class="w-8 h-8"></i></div>
+          <h4 class="skill-card-title">Database Engines</h4>
+          <div class="skill-items-list">
+            <div class="skill-bar-item">
+              <div class="skill-info">
+                <span class="skill-name">MySQL Database</span>
+                <span class="skill-percent">85%</span>
+              </div>
+              <div class="skill-track"><div class="skill-progress-bar" data-percent="85%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Automotive & Embedded card -->
+        <div class="skill-card glass-card spotlight-card">
+          <div class="skill-card-icon" style="color: #22d3ee;"><i data-lucide="cpu" class="w-8 h-8"></i></div>
+          <h4 class="skill-card-title">Automotive & Embedded</h4>
+          <div class="skill-items-list">
+            <div class="skill-bar-item">
+              <div class="skill-info">
+                <span class="skill-name">Android Automotive & AOSP</span>
+                <span class="skill-percent">85%</span>
+              </div>
+              <div class="skill-track"><div class="skill-progress-bar" data-percent="85%"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-info">
+                <span class="skill-name">HAL (AIDL / HIDL) & JNI</span>
+                <span class="skill-percent">80%</span>
+              </div>
+              <div class="skill-track"><div class="skill-progress-bar" data-percent="80%"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-info">
+                <span class="skill-name">CAN Bus & Real-Time Comm</span>
+                <span class="skill-percent">80%</span>
+              </div>
+              <div class="skill-track"><div class="skill-progress-bar" data-percent="80%"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-info">
+                <span class="skill-name">Embedded Linux & MediaTek MT8788</span>
+                <span class="skill-percent">80%</span>
+              </div>
+              <div class="skill-track"><div class="skill-progress-bar" data-percent="80%"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-info">
+                <span class="skill-name">SELinux & Cluster Systems</span>
+                <span class="skill-percent">75%</span>
+              </div>
+              <div class="skill-track"><div class="skill-progress-bar" data-percent="75%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tools & Technologies card -->
+        <div class="skill-card glass-card spotlight-card">
+          <div class="skill-card-icon" style="color: #34d399;"><i data-lucide="package" class="w-8 h-8"></i></div>
+          <h4 class="skill-card-title">Tools & Ecosystem</h4>
+          <div class="skill-items-list">
+            <div class="skill-bar-item">
+              <div class="skill-info">
+                <span class="skill-name">Git & GitHub Integration</span>
+                <span class="skill-percent">90%</span>
+              </div>
+              <div class="skill-track"><div class="skill-progress-bar" data-percent="90%"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-info">
+                <span class="skill-name">IntelliJ / Eclipse / VS Code</span>
+                <span class="skill-percent">85%</span>
+              </div>
+              <div class="skill-track"><div class="skill-progress-bar" data-percent="85%"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-info">
+                <span class="skill-name">Jira / Postman / Tomcat / SQLyog</span>
+                <span class="skill-percent">85%</span>
+              </div>
+              <div class="skill-track"><div class="skill-progress-bar" data-percent="85%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Other / Core Skills card -->
+        <div class="skill-card glass-card spotlight-card">
+          <div class="skill-card-icon" style="color: #fbbf24;"><i data-lucide="brain" class="w-8 h-8"></i></div>
+          <h4 class="skill-card-title">Core Competencies</h4>
+          <div class="skill-items-list">
+            <div class="skill-bar-item">
+              <div class="skill-info">
+                <span class="skill-name">Data Structures & OOP</span>
+                <span class="skill-percent">90%</span>
+              </div>
+              <div class="skill-track"><div class="skill-progress-bar" data-percent="90%"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-info">
+                <span class="skill-name">SDLC & System Optimization</span>
+                <span class="skill-percent">85%</span>
+              </div>
+              <div class="skill-track"><div class="skill-progress-bar" data-percent="85%"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-info">
+                <span class="skill-name">Machine Learning Foundations</span>
+                <span class="skill-percent">70%</span>
+              </div>
+              <div class="skill-track"><div class="skill-progress-bar" data-percent="70%"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-info">
+                <span class="skill-name">Problem Solving & Collaboration</span>
+                <span class="skill-percent">90%</span>
+              </div>
+              <div class="skill-track"><div class="skill-progress-bar" data-percent="90%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         6. SPECIAL AUTOMOTIVE ENGINEERING SHOWCASE
+         ========================================= -->
+    <section id="automotive">
+      <div class="automotive-glow"></div>
+      <div class="section-header">
+        <span class="section-label">Deep Specialization</span>
+        <h3 class="section-title">Automotive Software Engineering</h3>
+        <p class="section-desc">Low-level custom system builds, hardware-abstraction protocols, and real-time vehicle telemetry integration.</p>
+      </div>
+
+      <div class="auto-container" style="display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: start;">
+        <div class="auto-content flex flex-col gap-6" style="z-index: 2;">
+          <p class="text-base text-slate-300 leading-relaxed" style="font-size: 1.05rem;">
+            A key focus area of my engineering path at Quest Global is modifying <strong>AOSP (Android Open Source Project)</strong> frameworks and developing stable <strong>HAL (Hardware Abstraction Layer)</strong> layers in embedded cluster platforms.
+          </p>
+          <p class="text-base text-slate-400 leading-relaxed">
+            I customize infotainment services and cluster dashboard UI layers for target hardware platforms like the <strong>MediaTek MT8788</strong>. By building clean <strong>JNI bridges</strong> and <strong>AIDL / HIDL system APIs</strong>, I establish real-time interfaces that process and decode vehicle <strong>CAN bus</strong> telemetry messages directly into user screens.
+          </p>
+          
+          <h4 class="font-heading font-bold text-lg text-white mt-4" style="font-family: 'Outfit';">Core Showcase</h4>
+          <div class="flex flex-wrap gap-2.5 mt-2" style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <span class="auto-tag">Android Automotive</span>
+            <span class="auto-tag">AOSP Customization</span>
+            <span class="auto-tag">Android HAL Development</span>
+            <span class="auto-tag">AIDL</span>
+            <span class="auto-tag">HIDL</span>
+            <span class="auto-tag">JNI</span>
+            <span class="auto-tag">CAN Communication</span>
+            <span class="auto-tag">Embedded Linux</span>
+            <span class="auto-tag">SELinux</span>
+            <span class="auto-tag">MediaTek MT8788</span>
+            <span class="auto-tag">Automotive Cluster Systems</span>
+            <span class="auto-tag">Real-Time Development</span>
+          </div>
+        </div>
+
+        <div class="auto-dashboard-panel glass-card spotlight-card" style="z-index: 2; padding: 30px;">
+          <div class="auto-title-wrapper" style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px;">
+            <div class="p-3 bg-cyan-500/10 text-cyan-400 rounded-xl" style="padding: 12px; background: rgba(6, 182, 212, 0.1); border-radius: 12px; color: #22d3ee;"><i data-lucide="gauge" class="w-6 h-6"></i></div>
+            <h4 class="auto-heading font-heading font-bold text-xl text-white" style="font-family: 'Outfit';">System Bring-Up & HAL Console</h4>
+          </div>
+          
+          <div class="system-logs-container font-mono text-xs text-slate-400" style="background: rgba(3, 7, 18, 0.6); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); max-height: 320px; overflow-y: auto; line-height: 1.7; font-family: monospace;">
+            <div class="log-line mb-3" style="margin-bottom: 12px;"><span style="color: #34d399;">[INIT]</span> MediaTek MT8788 Automotive Kernel Bootstrapping Successful.</div>
+            <div class="log-line mb-3" style="margin-bottom: 12px;"><span style="color: #38bdf8;">[AOSP]</span> Customized Android Open Source Project (AOSP) framework loaded.</div>
+            <div class="log-line mb-3" style="margin-bottom: 12px;"><span style="color: #c084fc;">[HAL]</span> Android HAL services using AIDL & HIDL compiled and initialized.</div>
+            <div class="log-line mb-3" style="margin-bottom: 12px;"><span style="color: #fbbf24;">[CAN]</span> CAN communication socket established between ECU and framework.</div>
+            <div class="log-line mb-3" style="margin-bottom: 12px;"><span style="color: #fb7185;">[SEC]</span> SELinux security policy context integrations successfully compiled.</div>
+            <div class="log-line mb-3" style="margin-bottom: 12px;"><span style="color: #34d399;">[UI]</span> Cluster dashboard user interfaces rendered for embedded environments.</div>
+            <div class="log-line mb-3" style="margin-bottom: 12px;"><span style="color: #38bdf8;">[INF]</span> Infotainment telemetry and media engine configured on low-level layer.</div>
+            <div class="log-line mb-3" style="margin-bottom: 12px;"><span style="color: #c084fc;">[SYS]</span> JNI, ADB, Fastboot bridge pipelines active for kernel/framework tracking.</div>
+            <div class="log-line mb-3" style="margin-bottom: 12px;"><span style="color: #fbbf24;">[OPT]</span> CPU scheduling & framework memory allocation optimized (latency &lt; 5ms).</div>
+          </div>
+          
+          <div class="auto-metrics-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px;">
+            <div class="auto-metric-card" style="padding: 16px; background: rgba(255,255,255,0.02); border-radius: 10px; border: 1px solid rgba(255,255,255,0.04);">
+              <h5 class="auto-metric-title font-bold text-white text-sm" style="margin-bottom: 8px;">Infotainment & UI</h5>
+              <p class="text-xs text-slate-400">Customized infotainment dashboards and fluid user interfaces engineered in C++ / C and Java Framework layers.</p>
+            </div>
+            <div class="auto-metric-card" style="padding: 16px; background: rgba(255,255,255,0.02); border-radius: 10px; border: 1px solid rgba(255,255,255,0.04);">
+              <h5 class="auto-metric-title font-bold text-white text-sm" style="margin-bottom: 8px;">Development Context</h5>
+              <p class="text-xs text-slate-400">Strictly following ASPICE/Automotive Software Development Lifecycle guidelines and real-time thread safety.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         7. PREMIUM PROJECT SHOWCASE
+         ========================================= -->
+    <section id="projects">
+      <div class="section-header">
+        <span class="section-label">Engineering Portfolio</span>
+        <h3 class="section-title">Premium Project Showcase</h3>
+        <p class="section-desc">A handpicked selection of microservice backends, system managers, and consumer apps.</p>
+      </div>
+
+      <div class="projects-grid" id="projects-grid">
+        
+        <!-- Project 1 -->
+        <div class="project-card glass-card spotlight-card hover-interact" data-project="0">
+          <div class="project-img-wrapper">
+            <img src="/src/assets/project1.png" alt="Student Result Management System illustration" class="project-img" id="project-img-1">
+            <div class="project-img-overlay"></div>
+          </div>
+          <div class="project-card-body">
+            <h4 class="project-card-title">Student Result Management System</h4>
+            <p class="project-card-desc">Developed a web-based application using Java, JSP, Servlets, MySQL, Eclipse, and Tomcat to compute CGPA and manage records.</p>
+            <div class="project-tags">
+              <span class="project-tag">Java</span>
+              <span class="project-tag">JSP / Servlets</span>
+              <span class="project-tag">MySQL</span>
+              <span class="project-tag">Tomcat</span>
+              <span class="project-tag">Eclipse</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card glass-card spotlight-card hover-interact" data-project="1">
+          <div class="project-img-wrapper">
+            <img src="/src/assets/project2.png" alt="Job Listing Application illustration" class="project-img" id="project-img-2">
+            <div class="project-img-overlay"></div>
+          </div>
+          <div class="project-card-body">
+            <h4 class="project-card-title">Job Listing Application</h4>
+            <p class="project-card-desc">Developed a job portal application for managing job listings, search operations, and CRUD postings.</p>
+            <div class="project-tags">
+              <span class="project-tag">Java</span>
+              <span class="project-tag">Spring Boot</span>
+              <span class="project-tag">MySQL</span>
+              <span class="project-tag">VS Code</span>
+              <span class="project-tag">Jira</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card glass-card spotlight-card hover-interact" data-project="2">
+          <div class="project-img-wrapper">
+            <img src="/src/assets/project3.png" alt="Smart Grocery List illustration" class="project-img" id="project-img-3">
+            <div class="project-img-overlay"></div>
+          </div>
+          <div class="project-card-body">
+            <h4 class="project-card-title">Smart Grocery List</h4>
+            <p class="project-card-desc">Developed an application that helps users organize and manage grocery shopping efficiently with client side persistence.</p>
+            <div class="project-tags">
+              <span class="project-tag">JavaScript</span>
+              <span class="project-tag">React</span>
+              <span class="project-tag">Tailwind CSS</span>
+              <span class="project-tag">HTML5</span>
+              <span class="project-tag">CSS3</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="project-card glass-card spotlight-card hover-interact" data-project="3">
+          <div class="project-img-wrapper">
+            <img src="/src/assets/project4.png" alt="Expense Tracker illustration" class="project-img" id="project-img-4">
+            <div class="project-img-overlay"></div>
+          </div>
+          <div class="project-card-body">
+            <h4 class="project-card-title">Expense Tracker</h4>
+            <p class="project-card-desc">Built an application for tracking daily expenses, category allocations, and managing personal finances.</p>
+            <div class="project-tags">
+              <span class="project-tag">JavaScript</span>
+              <span class="project-tag">HTML5 / CSS3</span>
+              <span class="project-tag">Local Storage</span>
+              <span class="project-tag">ChartJS</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================
+         8. EDUCATION, CERTIFICATIONS, ACHIEVEMENTS & HOBBIES
+         ========================================= -->
+    <section id="achievements">
+      <div class="section-header">
+        <span class="section-label">Milestones & Lifestyle</span>
+        <h3 class="section-title">Credentials, Achievements & Hobbies</h3>
+        <p class="section-desc">Academic background, professional certifications, key milestones, and personal interests.</p>
+      </div>
+
+      <div class="achievements-grid" id="achievements-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 24px;">
+        
+        <!-- Education & Certs Panel -->
+        <div class="certs-panel glass-card spotlight-card" style="padding: 30px;">
+          <div class="flex items-center space-x-3 mb-6" style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
+            <div class="p-2.5 bg-cyan-500/10 text-cyan-400 rounded-xl" style="padding: 10px; background: rgba(6, 182, 212, 0.1); border-radius: 12px; color: #22d3ee;"><i data-lucide="graduation-cap" class="w-6 h-6"></i></div>
+            <h4 class="font-heading font-bold text-xl text-white" style="font-family: 'Outfit'; margin: 0;">Education & Certifications</h4>
+          </div>
+
+          <div class="education-block" style="margin-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 20px;">
+            <h5 class="cert-title font-heading font-bold text-white text-base" style="font-family: 'Outfit';">Master of Computer Applications (MCA)</h5>
+            <div class="text-xs text-slate-400 mt-1" style="color: hsl(var(--text-muted)); font-weight: 500;">K.B.N College, Vijayawada</div>
+            <div class="flex justify-between items-center mt-2">
+              <span class="text-xs text-slate-500" style="color: #64748b;">Postgrad Academy</span>
+              <span class="auto-tag" style="margin: 0; background: rgba(139, 92, 246, 0.15); color: #c084fc; font-weight: 700; border: 1px solid rgba(139,92,246,0.3);">CGPA: 9.08</span>
+            </div>
+          </div>
+
+          <div class="education-block" style="margin-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 20px;">
+            <h5 class="cert-title font-heading font-bold text-white text-base" style="font-family: 'Outfit';">Bachelor of Science (B.Sc)</h5>
+            <div class="text-xs text-slate-400 mt-1" style="color: hsl(var(--text-muted)); font-weight: 500;">Andhra Loyola College, Vijayawada</div>
+            <div class="text-xs text-slate-500 mt-0.5" style="color: #64748b; font-size: 0.75rem;">Mathematics, Statistics, Computer Science</div>
+            <div class="flex justify-between items-center mt-2">
+              <span class="text-xs text-slate-500" style="color: #64748b;">Undergrad Academy</span>
+              <span class="auto-tag" style="margin: 0; background: rgba(6, 182, 212, 0.15); color: #22d3ee; font-weight: 700; border: 1px solid rgba(6,182,212,0.3);">CGPA: 7.62</span>
+            </div>
+          </div>
+
+          <div class="cert-card" style="margin-bottom: 16px; padding: 16px; background: rgba(255,255,255,0.02); border-radius: 12px; border: 1px solid rgba(255,255,255,0.04);">
+            <div class="flex justify-between items-start" style="display: flex; justify-content: space-between; align-items: flex-start;">
+              <h5 class="cert-title font-bold text-white text-sm" style="margin: 0;">NPTEL Programming in Java</h5>
+              <span class="auto-tag" style="margin: 0; padding: 2px 8px; font-size: 0.7rem; background: rgba(34, 211, 238, 0.1); color: #22d3ee;">85% Elite</span>
+            </div>
+            <span class="cert-issuer text-xs text-slate-500 block mt-1" style="display: block; margin-top: 4px; font-size: 0.75rem; color: #64748b;">IIT Kharagpur (Elite Silver Medalist)</span>
+          </div>
+
+          <div class="cert-card" style="padding: 16px; background: rgba(255,255,255,0.02); border-radius: 12px; border: 1px solid rgba(255,255,255,0.04);">
+            <div class="flex justify-between items-start" style="display: flex; justify-content: space-between; align-items: flex-start;">
+              <h5 class="cert-title font-bold text-white text-sm" style="margin: 0;">Microsoft Digital Skills Program</h5>
+              <span class="auto-tag" style="margin: 0; padding: 2px 8px; font-size: 0.7rem; background: rgba(139, 92, 246, 0.1); color: #c084fc;">Certified</span>
+            </div>
+            <span class="cert-issuer text-xs text-slate-500 block mt-1" style="display: block; margin-top: 4px; font-size: 0.75rem; color: #64748b;">Microsoft Corporation — MS Office Core</span>
+          </div>
+        </div>
+
+        <!-- Achievements Panel -->
+        <div class="achievements-panel glass-card spotlight-card" style="padding: 30px;">
+          <div class="flex items-center space-x-3 mb-6" style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
+            <div class="p-2.5 bg-violet-500/10 text-violet-400 rounded-xl" style="padding: 10px; background: rgba(139, 92, 246, 0.1); border-radius: 12px; color: #c084fc;"><i data-lucide="award" class="w-6 h-6"></i></div>
+            <h4 class="font-heading font-bold text-xl text-white" style="font-family: 'Outfit'; margin: 0;">Key Achievements</h4>
+          </div>
+          
+          <div class="achievement-item" style="display: flex; gap: 16px; margin-bottom: 20px; align-items: flex-start;">
+            <div class="achievement-icon" style="padding: 8px; background: rgba(139,92,246,0.1); border-radius: 50%; color: #c084fc;"><i data-lucide="book-open" class="w-5 h-5"></i></div>
+            <div>
+              <h5 class="achievement-title font-bold text-white text-sm" style="margin: 0;">Published Research Paper</h5>
+              <p class="achievement-desc text-xs text-slate-400 mt-1" style="line-height: 1.5; color: hsl(var(--text-muted));">Co-authored and published: <em>"Impact of Social Networking on Indian Youth: A Survey"</em> analyzing platform trends.</p>
+            </div>
+          </div>
+
+          <div class="achievement-item" style="display: flex; gap: 16px; margin-bottom: 20px; align-items: flex-start;">
+            <div class="achievement-icon" style="padding: 8px; background: rgba(34,211,238,0.1); border-radius: 50%; color: #22d3ee;"><i data-lucide="medal" class="w-5 h-5"></i></div>
+            <div>
+              <h5 class="achievement-title font-bold text-white text-sm" style="margin: 0;">NPTEL Programming in Java – 85%</h5>
+              <p class="achievement-desc text-xs text-slate-400 mt-1" style="line-height: 1.5; color: hsl(var(--text-muted));">Awarded Elite Silver Medalist by IIT Kharagpur for high score credentials in Java algorithms.</p>
+            </div>
+          </div>
+
+          <div class="achievement-item" style="display: flex; gap: 16px; margin-bottom: 20px; align-items: flex-start;">
+            <div class="achievement-icon" style="padding: 8px; background: rgba(139,92,246,0.1); border-radius: 50%; color: #c084fc;"><i data-lucide="graduation-cap" class="w-5 h-5"></i></div>
+            <div>
+              <h5 class="achievement-title font-bold text-white text-sm" style="margin: 0;">MCA CGPA – 9.08</h5>
+              <p class="achievement-desc text-xs text-slate-400 mt-1" style="line-height: 1.5; color: hsl(var(--text-muted));">Completed postgraduate degree at K.B.N College at the top of academic ledger percentiles.</p>
+            </div>
+          </div>
+
+          <div class="achievement-item" style="display: flex; gap: 16px; margin-bottom: 20px; align-items: flex-start;">
+            <div class="achievement-icon" style="padding: 8px; background: rgba(34,211,238,0.1); border-radius: 50%; color: #22d3ee;"><i data-lucide="server" class="w-5 h-5"></i></div>
+            <div>
+              <h5 class="achievement-title font-bold text-white text-sm" style="margin: 0;">Enterprise Software Experience</h5>
+              <p class="achievement-desc text-xs text-slate-400 mt-1" style="line-height: 1.5; color: hsl(var(--text-muted));">Substantial track record in engineering robust backend modules, databases, and MVC web applications.</p>
+            </div>
+          </div>
+
+          <div class="achievement-item" style="display: flex; gap: 16px; align-items: flex-start;">
+            <div class="achievement-icon" style="padding: 8px; background: rgba(139,92,246,0.1); border-radius: 50%; color: #c084fc;"><i data-lucide="cpu" class="w-5 h-5"></i></div>
+            <div>
+              <h5 class="achievement-title font-bold text-white text-sm" style="margin: 0;">Automotive Engineering Experience</h5>
+              <p class="achievement-desc text-xs text-slate-400 mt-1" style="line-height: 1.5; color: hsl(var(--text-muted));">Proven low-level expertise in AOSP customization, AIDL/HIDL HAL drivers, and real-time CAN communication.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hobbies Panel -->
+        <div class="hobbies-panel glass-card spotlight-card" style="padding: 30px;">
+          <div class="flex items-center space-x-3 mb-6" style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
+            <div class="p-2.5 bg-fuchsia-500/10 text-fuchsia-400 rounded-xl" style="padding: 10px; background: rgba(240, 70, 240, 0.1); border-radius: 12px; color: #f472b6;"><i data-lucide="heart" class="w-6 h-6"></i></div>
+            <h4 class="font-heading font-bold text-xl text-white" style="font-family: 'Outfit'; margin: 0;">Hobbies & Interests</h4>
+          </div>
+
+          <p class="text-sm text-slate-400 mb-6" style="color: hsl(var(--text-muted)); margin-bottom: 24px; line-height: 1.6;">
+            Beyond low-level drivers and database optimization, these personal passions fuel my design curiosity and creative output:
+          </p>
+
+          <div class="hobbies-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div class="hobby-card" style="padding: 16px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.04); border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px;">
+              <div class="hobby-icon" style="color: #22d3ee;"><i data-lucide="map" class="w-6 h-6"></i></div>
+              <span class="hobby-name font-bold text-xs text-white">Exploring Places</span>
+            </div>
+
+            <div class="hobby-card" style="padding: 16px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.04); border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px;">
+              <div class="hobby-icon" style="color: #c084fc;"><i data-lucide="palette" class="w-6 h-6"></i></div>
+              <span class="hobby-name font-bold text-xs text-white">Drawing</span>
+            </div>
+
+            <div class="hobby-card" style="padding: 16px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.04); border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px;">
+              <div class="hobby-icon" style="color: #f472b6;"><i data-lucide="music" class="w-6 h-6"></i></div>
+              <span class="hobby-name font-bold text-xs text-white">Listening to Music</span>
+            </div>
+
+            <div class="hobby-card" style="padding: 16px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.04); border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px;">
+              <div class="hobby-icon" style="color: #fbbf24;"><i data-lucide="trophy" class="w-6 h-6"></i></div>
+              <span class="hobby-name font-bold text-xs text-white">Playing Carrom</span>
+            </div>
+
+            <div class="hobby-card" style="padding: 16px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.04); border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px;">
+              <div class="hobby-icon" style="color: #34d399;"><i data-lucide="cpu" class="w-6 h-6"></i></div>
+              <span class="hobby-name font-bold text-xs text-white">Learning Tech</span>
+            </div>
+
+            <div class="hobby-card" style="padding: 16px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.04); border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px;">
+              <div class="hobby-icon" style="color: #38bdf8;"><i data-lucide="code" class="w-6 h-6"></i></div>
+              <span class="hobby-name font-bold text-xs text-white">Software Dev</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+
+    <!-- =========================================
+         11. INTERACTIVE CONTACT SECTION
+         ========================================= -->
+    <section id="contact">
+      <div class="section-header">
+        <span class="section-label">Connect Hub</span>
+        <h3 class="section-title">Let's Build Together</h3>
+        <p class="section-desc">Reach out for collaborations, architecture consultation, or industry opportunities.</p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Quick contact panel -->
+        <div class="contact-info-panel">
+          
+          <div class="contact-card-block glass-card spotlight-card hover-lift">
+            <div class="contact-block-icon"><i data-lucide="mail" class="w-5 h-5"></i></div>
+            <div>
+              <div class="contact-block-label">Email Channels</div>
+              <a href="mailto:settipallisurya1111@gmail.com" class="contact-block-value hover-interact">settipallisurya1111@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="contact-card-block glass-card spotlight-card hover-lift">
+            <div class="contact-block-icon"><i data-lucide="phone" class="w-5 h-5"></i></div>
+            <div>
+              <div class="contact-block-label">Voice Channel</div>
+              <a href="tel:9063250153" class="contact-block-value hover-interact">9063250153</a>
+            </div>
+          </div>
+
+          <div class="contact-card-block glass-card spotlight-card hover-lift">
+            <div class="contact-block-icon"><i data-lucide="map-pin" class="w-5 h-5"></i></div>
+            <div>
+              <div class="contact-block-label">Geographic Nodes</div>
+              <div class="contact-block-value">Hyderabad, India</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Float-label contact Form -->
+        <div class="contact-form-panel glass-card spotlight-card">
+          <form id="portfolio-contact-form" action="https://formsubmit.co/settipallisurya1111@gmail.com" method="POST" novalidate>
+            <!-- FormSubmit config -->
+            <input type="hidden" name="_subject" value="New Portfolio Message from Recruiter!">
+            <input type="text" name="_honey" style="display:none">
+            
+            <div class="form-group">
+              <input type="text" id="form-name" name="name" class="form-input hover-interact" placeholder=" " required>
+              <label for="form-name" class="form-label">Full Name</label>
+              <div class="form-error-msg" id="error-name" style="display: none;">Name must not be empty.</div>
+            </div>
+
+            <div class="form-group">
+              <input type="email" id="form-email" name="email" class="form-input hover-interact" placeholder=" " required>
+              <label for="form-email" class="form-label">Email Address</label>
+              <div class="form-error-msg" id="error-email" style="display: none;">Enter a valid email address.</div>
+            </div>
+
+            <div class="form-group">
+              <textarea id="form-message" name="message" class="form-input hover-interact" placeholder=" " required></textarea>
+              <label for="form-message" class="form-label">Message Details</label>
+              <div class="form-error-msg" id="error-message" style="display: none;">Message must be at least 10 characters.</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary magnetic-btn hover-interact w-full mt-4" style="cursor: pointer;"><span class="btn-text">Transmit Signal <i data-lucide="send" class="w-4 h-4 ml-1 inline"></i></span></button>
+          </form>
+
+          <!-- Dynamic Success confirmation block -->
+          <div class="form-success-container" id="form-success-message" style="display: none;">
+            <div class="success-icon-ring"><i data-lucide="check-circle" class="w-10 h-10"></i></div>
+            <h4 class="success-title">Message Transmitted!</h4>
+            <p class="success-desc">Thank you. Your message has bypassed the noise. I will personally review and respond within 24 hours.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================
+       12. FOOTER
+       ========================================= -->
+  <footer>
+    <div class="footer-container">
+      <div>
+        <p class="font-medium text-slate-200">Settipalli Venkata Surya &copy; 2026</p>
+        <p class="text-xs text-slate-500 mt-1">Designed & coded with Vite, GSAP, and Canvas. All rights reserved.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#about" class="footer-link hover-interact">About</a></li>
+        <li><a href="#projects" class="footer-link hover-interact">Projects</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- =========================================
+       13. INTERACTIVE PROJECT DETAILS MODAL
+       ========================================= -->
+  <div class="project-modal-backdrop" id="project-modal">
+    <div class="project-modal-content glass-card" id="project-modal-card">
+      <button class="modal-close-btn hover-interact" id="modal-close-trigger" aria-label="Close Modal">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="modal-grid">
+        <img src="" alt="Project detail screenshot" class="modal-img" id="modal-project-img">
+        <div>
+          <h4 class="modal-title mb-2 text-gradient" id="modal-project-title">Project Title</h4>
+          <div class="flex items-center space-x-3 mb-6" id="modal-project-tags">
+            <!-- Dynamic tags -->
+          </div>
+          
+          <div class="mb-6">
+            <h5 class="modal-section-title"><i data-lucide="help-circle" class="w-4 h-4 text-violet-400"></i> The Challenge</h5>
+            <p class="text-sm text-slate-400 leading-relaxed" id="modal-project-problem">Problem statement placeholder...</p>
+          </div>
+
+          <div class="mb-6">
+            <h5 class="modal-section-title"><i data-lucide="cpu" class="w-4 h-4 text-cyan-400"></i> Our Solution</h5>
+            <p class="text-sm text-slate-400 leading-relaxed" id="modal-project-solution">Solution statement placeholder...</p>
+          </div>
+
+          <div class="mb-6">
+            <h5 class="modal-section-title"><i data-lucide="check-square" class="w-4 h-4 text-violet-400"></i> Key Deliverables</h5>
+            <ul class="modal-features-list" id="modal-project-features">
+              <!-- Dynamic features -->
+            </ul>
+          </div>
+
+          <div class="flex items-center space-x-4 pt-4 border-t border-slate-800">
+            <a href="https://github.com/Surya200901" target="_blank" class="btn btn-primary magnetic-btn hover-interact" style="padding: 10px 20px; font-size: 0.85rem;"><span class="btn-text">Codebase Repository <i data-lucide="github" class="w-4 h-4 ml-1 inline"></i></span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Entry Script file -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
